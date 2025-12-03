@@ -19,6 +19,7 @@ SlrTable buildSlrTable(const Grammar& g) {
   t.go = go;
 
   int T = (int)g.termNames.size();
+<<<<<<< HEAD
   // 优先级映射：prec 越大表示优先级越低，便于比较（也可以相反，这里使用越小越高）
   // 采用：1(最高) 一元 ! 和 一元-；2 */；3 +-；4 关系；5 ^（与）；7 v
   auto setOp = [&](int termIdx, int prec, bool right){ t.opInfo[termIdx] = OpInfo{prec, right}; };
@@ -53,6 +54,8 @@ SlrTable buildSlrTable(const Grammar& g) {
   // 构造移进集合与归约候选，便于冲突消解
   std::unordered_map<int, std::unordered_map<int, int>> shiftTo;
   std::unordered_map<int, std::unordered_map<int, int>> reduceTo;
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
   for (int i = 0; i < (int)t.states.size(); ++i) {
     for (auto it : t.states[i].items) {
       const auto& p = g.prods[it.prodId];
@@ -60,6 +63,7 @@ SlrTable buildSlrTable(const Grammar& g) {
         int X = p.right[it.dot];
         if (isTerminal(X, T)) {
           int s = t.go[i][X];
+<<<<<<< HEAD
           shiftTo[i][X] = s;
         }
       } else {
@@ -68,11 +72,34 @@ SlrTable buildSlrTable(const Grammar& g) {
         } else {
           for (int a : t.follow[p.left]) {
             reduceTo[i][a] = it.prodId;
+=======
+          auto& cell = t.action[i][X];
+          if (cell.kind != ActionKind::Error && !(cell.kind==ActionKind::Shift && cell.target==s)) {
+            std::ostringstream oss; oss << "conflict at state "<<i<<" on '"<<g.termNames[X]<<"'";
+            t.actionConflicts.push_back(oss.str());
+          }
+          cell.kind = ActionKind::Shift; cell.target = s;
+        }
+      } else {
+        if (p.left == g.startNonTerm) {
+          auto& cell = t.action[i][T-1];
+          cell.kind = ActionKind::Accept; cell.target = -1;
+        } else {
+          for (int a : t.follow[p.left]) {
+            auto& cell = t.action[i][a];
+            if (cell.kind == ActionKind::Shift) continue;
+            if (cell.kind != ActionKind::Error && cell.target != it.prodId) {
+              std::ostringstream oss; oss << "conflict at state "<<i<<" on '"<<g.termNames[a]<<"'";
+              t.actionConflicts.push_back(oss.str());
+            }
+            cell.kind = ActionKind::Reduce; cell.target = it.prodId;
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
           }
         }
       }
     }
   }
+<<<<<<< HEAD
 
   auto hasShift = [&](int st, int a){ return shiftTo[st].count(a) > 0; };
   auto hasReduce = [&](int st, int a){ return reduceTo[st].count(a) > 0; };
@@ -117,5 +144,7 @@ SlrTable buildSlrTable(const Grammar& g) {
       t.action[i][a] = final;
     }
   }
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
   return t;
 }

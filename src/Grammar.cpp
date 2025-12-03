@@ -9,7 +9,11 @@ Grammar buildGrammar() {
   Grammar g;
   g.termNames = {
     "ID","NUM","True","False","if","then","else","while","do",
+<<<<<<< HEAD
     "+","-","*","/","(",")",";",":=","关系运算符","v","^","!","#"
+=======
+    "+","-","*","/","(",")",";",":=","关系运算符","v","^","&","!","#"
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
   };
   g.nonTermNames = {"S","E","S'"};
   int T = (int)g.termNames.size();
@@ -22,7 +26,11 @@ Grammar buildGrammar() {
 
   auto id = 0, num = 1, True = 2, False = 3, kw_if = 4, kw_then = 5, kw_else = 6, kw_while = 7, kw_do = 8,
        plus = 9, minus = 10, mul = 11, div = 12, lparen = 13, rparen = 14, semi = 15, assign = 16, rop = 17,
+<<<<<<< HEAD
        v = 18, caret = 19, conj = 19, neg = 20;
+=======
+       v = 18, caret = 19, conj = 20, neg = 21;
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
 
   g.prods.push_back({START, {S}});
   g.prods.push_back({S, {id, assign, E}});
@@ -40,6 +48,10 @@ Grammar buildGrammar() {
   g.prods.push_back({E, {num}});
   g.prods.push_back({E, {E, rop, E}});
   g.prods.push_back({E, {E, v, E}});
+<<<<<<< HEAD
+=======
+  g.prods.push_back({E, {E, caret, E}});
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
   g.prods.push_back({E, {E, conj, E}});
   g.prods.push_back({E, {neg, E}});
   g.prods.push_back({E, {True}});

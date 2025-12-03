@@ -5,11 +5,17 @@
 #include <vector>
 
 struct ParseStep {
+<<<<<<< HEAD
   std::string stateStackStr;
   std::string symbolStackStr;
   std::string inputStr;
   std::string actionStr;
   std::string gotoStr;
+=======
+  std::string stackStr;
+  std::string inputStr;
+  std::string actionStr;
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
 };
 
 class Parser {

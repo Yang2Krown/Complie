@@ -1,8 +1,12 @@
 {
+<<<<<<< HEAD
     "C_Cpp.errorSquiggles": "enabled",
     "files.associations": {
         "*.asm": "assembly",
         "*.tcc": "cpp",
         "istream": "cpp"
     }
+=======
+    "C_Cpp.errorSquiggles": "enabled"
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
 }

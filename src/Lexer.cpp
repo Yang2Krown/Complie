@@ -62,8 +62,13 @@ std::vector<Token> Lexer::tokenize() {
         get();
         if (match('=')) out.push_back(makeToken(TokenType::ROP, "!=", l, c));
         else out.push_back(makeToken(TokenType::NOT_NEG, "!", l, c));
+<<<<<<< HEAD
       } else if (ch == '^') { get(); out.push_back(makeToken(TokenType::AND_CONJ, "^", l, c)); }
       else if (ch == '&') { get(); out.push_back(makeToken(TokenType::ROP, "&", l, c)); }
+=======
+      } else if (ch == '^') { get(); out.push_back(makeToken(TokenType::XOR_CARET, "^", l, c)); }
+      else if (ch == '&') { get(); out.push_back(makeToken(TokenType::AND_CONJ, "&", l, c)); }
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
       else if (ch == '+') { get(); out.push_back(makeToken(TokenType::PLUS, "+", l, c)); }
       else if (ch == '-') { get(); out.push_back(makeToken(TokenType::MINUS, "-", l, c)); }
       else if (ch == '*') { get(); out.push_back(makeToken(TokenType::MUL, "*", l, c)); }
@@ -72,7 +77,11 @@ std::vector<Token> Lexer::tokenize() {
       else if (ch == ')') { get(); out.push_back(makeToken(TokenType::RPAREN, ")", l, c)); }
       else if (ch == ';') { get(); out.push_back(makeToken(TokenType::SEMI, ";", l, c)); }
       else if (ch == '\v') { get(); out.push_back(makeToken(TokenType::OR_V, "v", l, c)); }
+<<<<<<< HEAD
       else { std::string s(1, ch); get(); out.push_back(makeToken(TokenType::UNKNOWN, s, l, c)); }
+=======
+      else { std::string s(1, ch); get(); out.push_back(makeToken(TokenType::ROP, s, l, c)); }
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
     }
   }
   out.push_back(makeToken(TokenType::END, "#", line, col));

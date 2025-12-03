@@ -7,8 +7,11 @@
 std::string join(const std::vector<std::string>& parts, const std::string& sep);
 std::string leftPad(const std::string& s, size_t width);
 std::string rightPad(const std::string& s, size_t width);
+<<<<<<< HEAD
 size_t displayWidth(const std::string& s);
 std::string padRightDisplay(const std::string& s, size_t width);
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
 template <class T>
 std::vector<T> setToVector(const std::unordered_set<T>& s) {
   return std::vector<T>(s.begin(), s.end());

@@ -1,6 +1,9 @@
 #include "Utils.h"
 #include <sstream>
+<<<<<<< HEAD
 #include <cstdint>
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
 
 std::string join(const std::vector<std::string>& parts, const std::string& sep) {
   std::ostringstream oss;
@@ -20,6 +23,7 @@ std::string rightPad(const std::string& s, size_t width) {
   if (s.size() >= width) return s;
   return s + std::string(width - s.size(), ' ');
 }
+<<<<<<< HEAD
 
 static uint32_t nextCodepoint(const std::string& s, size_t& i) {
   unsigned char c = (unsigned char)s[i];
@@ -55,3 +59,5 @@ std::string padRightDisplay(const std::string& s, size_t width) {
   if (w >= width) return s;
   return s + std::string(width - w, ' ');
 }
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
