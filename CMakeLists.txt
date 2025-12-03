@@ -16,7 +16,10 @@ add_executable(compiler
 )
 
 target_include_directories(compiler PRIVATE include)
+<<<<<<< HEAD
 
 if (WIN32)
   target_link_libraries(compiler PRIVATE Comdlg32)
 endif()
+=======
+>>>>>>> 42c73af6cdcb85e5367d4e4c5250b55372f76ec8

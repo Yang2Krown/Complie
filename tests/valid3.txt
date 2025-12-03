@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 if x >= y then a:=¬b else c:=d
+=======
+if x >= y then a:=b else c:=d
+>>>>>>> 42c73af6cdcb85e5367d4e4c5250b55372f76ec8

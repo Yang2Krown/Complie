@@ -25,7 +25,14 @@ enum class TokenType {
   XOR_CARET,
   AND_CONJ,
   NOT_NEG,
+<<<<<<< HEAD
   UNKNOWN,
+=======
+<<<<<<< HEAD
+  UNKNOWN,
+=======
+>>>>>>> 71c45cb1e479641748d30dfec7470fc5d81d4cf2
+>>>>>>> 42c73af6cdcb85e5367d4e4c5250b55372f76ec8
   END
 };
 

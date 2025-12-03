@@ -16,7 +16,11 @@ private:
   int col{1};
   std::unordered_set<std::string> symbols;
   char peek() const;
+<<<<<<< HEAD
   char peekAt(size_t off) const;
+=======
+  char peekNext() const;
+>>>>>>> 42c73af6cdcb85e5367d4e4c5250b55372f76ec8
   char get();
   bool eof() const;
   void skipWhitespace();
